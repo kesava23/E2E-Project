@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forget Password</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f7f7f7;
+        }
+
+        .forget-password-container {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center;
+        }
+
+        .forget-password-container h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #007BFF;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007BFF;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-button:hover {
+            background-color: #0056b3;
+        }
+
+        .back-to-login {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .back-to-login a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+
+        .back-to-login a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 12px;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+
+        .otp-popup {
+            position: fixed;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            font-size: 14px;
+            opacity: 0;
+            transition: top 0.5s ease, opacity 0.5s ease;
+            z-index: 1000;
+        }
+
+        .otp-popup.show {
+            top: 20px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="otp-popup" id="otp-popup">Successfully sent OTP!</div>
+    <div class="forget-password-container">
+        <h2>Forgot Password</h2>
+        <p>Enter your email address or mobile number to reset your password.</p>
+        <form id="forget-password-form">
+            <div class="form-group">
+                <label for="identifier">Email or Mobile Number</label>
+                <input type="text" id="identifier" name="identifier" placeholder="Enter your email or mobile number" required>
+                <div class="error-message" id="error-message"></div>
+            </div>
+            <button type="submit" class="submit-button">Send Reset Link</button>
+        </form>
+        <div class="back-to-login">
+            <p>Remembered your password? <a href="login.html">Back to Login</a></p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('forget-password-form');
+        const identifierInput = document.getElementById('identifier');
+        const errorMessage = document.getElementById('error-message');
+        const otpPopup = document.getElementById('otp-popup');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const identifier = identifierInput.value.trim();
+
+            // Regular expressions for validation
+            const mobileRegex = /^[0-9]{10}$/; // 10-digit mobile number
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/; // Valid email ending with @gmail.com
+
+            // Validate input
+            if (mobileRegex.test(identifier)) {
+                showOTPPopup();
+                alert(`OTP sent successfully to mobile number: ${identifier}`);
+                window.location.href = "index.html";
+            } else if (emailRegex.test(identifier)) {
+                showOTPPopup();
+                alert(`OTP sent successfully to email: ${identifier}`);
+                window.location.href = "index.html";
+            } else {
+                errorMessage.textContent = "Please enter a valid 10-digit mobile number or a Gmail address.";
+            }
+        });
+
+        // Function to show the OTP popup
+        function showOTPPopup() {
+            otpPopup.classList.add('show');
+            setTimeout(() => {
+                otpPopup.classList.remove('show');
+            }, 3000); // Hide popup after 3 seconds
+        }
+
+        // Clear error message when the user starts typing
+        identifierInput.addEventListener('input', () => {
+            errorMessage.textContent = '';
+        });
+    </script>
+</body>
+</html>

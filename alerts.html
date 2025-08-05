@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts Page with Map and Charts</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* Back Arrow */
+        .back-arrow {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: #4CAF50;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .back-arrow:hover {
+            color: #388E3C;
+        }
+
+        /* Map Container */
+        #map {
+            height: 50vh;
+            width: 100%;
+        }
+
+        /* Heading for Alerts Section */
+        .heading {
+            text-align: center;
+            padding: 20px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 24px;
+        }
+
+        /* Chart Containers */
+        .chart-container {
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .chart {
+            width: 45%;
+            max-width: 500px;
+            margin: 20px;
+        }
+
+        /* Alert Container (for UI enhancements) */
+        .alert-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            font-size: 16px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Back Arrow Link in the top right -->
+    <a href="homepage.html" class="back-arrow">&#8594; Back</a> <!-- This will link to your homepage -->
+
+    <!-- Heading for Alerts Section -->
+    <div class="heading">Alerts Section</div>
+
+    <!-- Map Container -->
+    <div id="map"></div>
+
+    <!-- Alert Container -->
+    <div class="alert-container" id="alertBox">
+        No alerts currently.
+    </div>
+
+    <!-- Chart Containers for Bar Chart and Pie Chart -->
+    <div class="chart-container">
+        <div class="chart">
+            <canvas id="barChart"></canvas>
+        </div>
+        <div class="chart">
+            <canvas id="pieChart"></canvas>
+        </div>
+    </div>
+
+    <script>
+        // Initialize the map
+        var map = L.map('map').setView([20.5937, 78.9629], 5); // Centered on India
+
+        // Tile Layer (using OpenStreetMap)
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Random Alert Content
+        const alertMessages = [
+            "Emergency! Please take necessary precautions.",
+            "Attention: Water logging in this area!",
+            "Important: Road blockage ahead.",
+            "Alert: Power outage reported.",
+            "Notice: Flood warning in this area."
+        ];
+
+        // Function to generate random alerts
+        function generateRandomAlert() {
+            const lat = (Math.random() * (28 - 18) + 18); // Random latitude between 18 and 28
+            const lon = (Math.random() * (92 - 68) + 68); // Random longitude between 68 and 92
+
+            // Random alert message
+            const message = alertMessages[Math.floor(Math.random() * alertMessages.length)];
+
+            // Create a marker for the alert
+            var marker = L.marker([lat, lon]).addTo(map);
+            marker.bindPopup(`<b>ALERT:</b> ${message}`).openPopup();
+        }
+
+        // Function to display alert in the UI box
+        function displayAlertInUI(message) {
+            const alertBox = document.getElementById('alertBox');
+            alertBox.innerText = message;
+
+            // Hide the alert after 5 seconds
+            setTimeout(function() {
+                alertBox.innerText = "No alerts currently.";
+            }, 5000);
+        }
+
+        // Generate a random alert every 5 seconds
+        setInterval(function() {
+            generateRandomAlert();
+
+            // Display a random alert message in the alert box
+            const randomMessage = alertMessages[Math.floor(Math.random() * alertMessages.length)];
+            displayAlertInUI(randomMessage);
+        }, 5000); // 5 seconds interval
+
+        // Data for Bar Chart (Complaints Raised and Solved)
+        const barChartData = {
+            labels: ['Raised Complaints', 'Solved Complaints'],
+            datasets: [{
+                label: 'Complaints',
+                data: [2345, 1789], // Random data for raised and solved complaints
+                backgroundColor: ['#4CAF50', '#FF5733'],
+                borderColor: ['#388E3C', '#C0392B'],
+                borderWidth: 1
+            }]
+        };
+
+        // Bar Chart Configuration
+        const barChartConfig = {
+            type: 'bar',
+            data: barChartData,
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        };
+
+        // Initialize Bar Chart
+        var barChart = new Chart(document.getElementById('barChart'), barChartConfig);
+
+        // Data for Pie Chart (Complaints Distribution)
+        const pieChartData = {
+            labels: ['Raised Complaints', 'Solved Complaints'],
+            datasets: [{
+                data: [2345, 1789], // Same random data for pie chart
+                backgroundColor: ['#4CAF50', '#FF5733'],
+                hoverOffset: 4
+            }]
+        };
+
+        // Pie Chart Configuration
+        const pieChartConfig = {
+            type: 'pie',
+            data: pieChartData
+        };
+
+        // Initialize Pie Chart
+        var pieChart = new Chart(document.getElementById('pieChart'), pieChartConfig);
+
+    </script>
+
+</body>
+</html>

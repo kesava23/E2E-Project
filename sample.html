@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Details - Swachhta and Life</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .form-group input[type="file"] {
+            padding: 3px;
+        }
+        .button {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Report Details - Swachhta and Life</h1>
+    </div>
+
+    <div class="container">
+        <h2>Enter Report Details</h2>
+        <form id="reportForm" action="/submit-report" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="address">Address or Area</label>
+                <input type="text" id="address" name="address" placeholder="Enter address or area" required>
+            </div>
+            <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" placeholder="Enter city" required>
+            </div>
+            <div class="form-group">
+                <label for="pincode">Pin Code</label>
+                <input type="text" id="pincode" name="pincode" placeholder="Enter pin code" required>
+            </div>
+            <div class="form-group">
+                <label for="image">Upload Image</label>
+                <input type="file" id="image" name="image" accept="image/*" required>
+            </div>
+            <button type="submit" class="button">Submit Report</button>
+        </form>
+    </div>
+
+    <script>
+        // Mock function for waste detection
+        async function detectWasteInImage(file) {
+            return new Promise((resolve) => {
+                // Simulate a waste detection logic
+                setTimeout(() => {
+                    const isWasteDetected = Math.random() > 0.5; // Randomly decide if waste is detected
+                    resolve(isWasteDetected);
+                }, 1000); // Simulate processing time
+            });
+        }
+
+        // Handle form submission
+        document.getElementById('reportForm').addEventListener('submit', async function (event) {
+            event.preventDefault(); // Prevent form from submitting immediately
+
+            const imageInput = document.getElementById('image');
+
+            if (imageInput.files.length === 0) {
+                alert('Please upload an image.');
+                return;
+            }
+
+            const file = imageInput.files[0];
+
+            // Show a loading message or spinner (optional)
+            const isWasteDetected = await detectWasteInImage(file);
+
+            if (isWasteDetected) {
+                alert('Waste detected in the image. Submitting the report.');
+                this.submit(); // Submit the form
+            } else {
+                alert('No waste detected in the image. Please upload a correct image.');
+            }
+        });
+    </script>
+</body>
+</html>

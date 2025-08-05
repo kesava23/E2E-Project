@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+            border: 5px solid #457959; /* Add border to the whole page */
+            box-sizing: border-box;
+        }
+
+        /* Header styles */
+        .header {
+            position: fixed;
+            top: 0;
+            right: 0; 
+            padding: 10px 20px;
+            z-index: 1000;
+            display: flex;
+            justify-content: flex-start; /* Align items to the left */
+            gap: 20px; /* Space between Register and Login */
+        }
+
+        /* Register Link Style */
+        .register-link {
+            color: #007BFF;
+            font-size: 1rem;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .register-link:hover {
+            color: #0056b3; /* Darken the color on hover */
+        }
+
+        /* Login Button Styles */
+        .login-btn {
+            background-color: #007BFF;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .login-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Hero section */
+        .hero-section {
+            height: 100vh;
+            background-image: url('earth.jpg'); /* Replace with your image path */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative; 
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            margin: 0;
+            color:#f8f8fa;
+        }
+
+        .hero-section p {
+            font-size: 1.5rem;
+            margin-top: 10px;
+            color:#f8f8fa;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 20px;
+            font-size: 18px;
+            color: #fff;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        /* Section styles */
+        section {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        #aims-section {
+            background-color: #74b278;
+        }
+
+        #aims-section h2,
+        #gallery-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        #aims-section p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #010402;
+        }
+
+        /* Gallery section */
+        #gallery-section {
+            background-color: #dac4d6;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .gallery img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: #fff;
+        }
+
+        footer a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="header">
+            <!-- Register Link -->
+            <a href="signup.html" class="register-link">Register</a> 
+            <!-- Login Button -->
+            <a href="index.html" class="login-btn">Login</a> 
+        </div>
+
+        <div class="hero-section" id="hero-section">
+            <div>
+                <h1>Welcome to SWACHHTA AND LIFE</h1>
+                <p>Inspiring sustainable practices for a cleaner and greener future.</p>
+                <a href="#aims-section" class="scroll-down">Scroll Down to Learn More</a>
+            </div>
+        </div>
+
+        <section id="aims-section">
+            <h2>Aims of SWACHHTA AND LIFE</h2>
+            <p>
+                Our mission is to promote cleanliness, sustainability, and a better quality of life 
+                for everyone. Through awareness programs, eco-friendly initiatives, and community-driven 
+                activities, we aim to inspire individuals and organizations to adopt sustainable practices 
+                for a cleaner and greener future.
+            </p>
+        </section>
+
+        <section id="gallery-section">
+            <h2>Gallery Media</h2>
+            <div class="gallery">
+                <img src="1.jpg" alt="Gallery Image 1"> 
+                <img src="2.jpg" alt="Gallery Image 2">
+                <img src="3.jpg" alt="Gallery Image 3">
+                <img src="4.jpg" alt="Gallery Image 4">
+                <img src="5.jpg" alt="Gallery Image 5">
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 Swachhta and LIFE. All Rights Reserved. <a href="#hero-section">Back to Top</a></p>
+        </footer>
+    </div>
+</body>
+</html>

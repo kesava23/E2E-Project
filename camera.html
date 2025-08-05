@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera - Swachhta and Life</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .container {
+            padding: 20px;
+            text-align: center;
+        }
+        #videoPreview {
+            margin-top: 20px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            width: 100%;
+            max-width: 500px;
+        }
+        .error-message {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Camera - Swachhta and Life</h1>
+    </div>
+
+    <div class="container">
+        <h2>Camera Access</h2>
+        <p>If prompted, please allow camera access to continue.</p>
+        <video id="videoPreview" autoplay></video>
+        <p class="error-message" id="errorMessage" style="display: none;"></p>
+    </div>
+
+    <script>
+        const videoPreview = document.getElementById('videoPreview');
+        const errorMessage = document.getElementById('errorMessage');
+
+        // Request camera access
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then((stream) => {
+                // Show video preview
+                videoPreview.srcObject = stream;
+            })
+            .catch((error) => {
+                errorMessage.style.display = 'block';
+                errorMessage.textContent = 'Error: Unable to access the camera. ' + error.message;
+            });
+    </script>
+
+</body>
+</html>
